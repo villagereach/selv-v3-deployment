@@ -84,7 +84,10 @@ services:
       <<: *logging
 
   reference-ui:
-    image: openlmismz/selv-v3-ui:${SELV_V3_UI_VERSION}
+    build:
+      context: ./legacy-ui
+      args:
+        SELV_V3_UI_VERSION: ${SELV_V3_UI_VERSION}
     env_file: settings.env
     depends_on:
       consul:
@@ -110,6 +113,7 @@ services:
     env_file: settings.env
     environment:
       BASE_PATH: /v2
+      LEGACY_UI_URL: /legacy
     depends_on:
       consul:
         condition: service_healthy
