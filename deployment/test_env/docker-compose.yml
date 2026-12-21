@@ -512,4 +512,5 @@ volumes:
   selv-v3-extensions-stockmanagement:
   selv-v3-extensions-fulfillment:
   pgdata:
+    name: pgdata-17
     external: true
