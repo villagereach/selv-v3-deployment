@@ -8,4 +8,4 @@ export DOCKER_CERT_PATH="${PWD}/../../credentials/${CREDENTIALS_SUB_DIRECTORY}"
 /usr/local/bin/docker-compose pull
 /usr/local/bin/docker-compose build --pull reference-ui || exit 1
 
-../shared/restore.sh
+../shared/restore.sh && ../shared/restart.sh
